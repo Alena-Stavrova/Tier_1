@@ -394,9 +394,9 @@ def extract_price(price_text):
   
 def close_cookie_popup(): 
     try:
-        accept_button = WebDriverWait(driver, 3).until(
+        accept_button = WebDriverWait(driver, 5).until(
                     EC.element_to_be_clickable((By.CSS_SELECTOR, 
-                "#cookie_notice_toast .btn.btn-outline-dark.btn-sm.ml-32.mr-32.flex-shrink-0"))
+                "#cookie_notice_toast [data-event-type='accept']"))
         )
         accept_button.click()
         print("Cookie popup closed")
@@ -404,7 +404,8 @@ def close_cookie_popup():
         return True    
      
     except Exception as e:
-        return False # Popup already closed or not present
+        print(f"Cookie popup not closed: {type(e).__name__}")
+        return False
 
 def close_region_popup():
     try:
@@ -419,14 +420,32 @@ def close_region_popup():
     except Exception as e:
         return False # Popup already closed or not present
 
+# Use during promo. comment out after. If not closed, won't let you get to the checkout
+def close_timer():
+    try:
+        close_button = WebDriverWait(driver, 10).until(
+                    EC.element_to_be_clickable((By.CSS_SELECTOR, ".promo-timer__close .btn-close"))
+        )
+        close_button.click()
+        print("Timer closed")
+        time.sleep(1)
+        return True    
+     
+    except Exception as e:
+        return False # Timer already closed or not present
+
+def close_popups():
+    close_cookie_popup()
+    close_region_popup()
+    close_timer()
+
 def search_for_sku(sku):
     try:
         print("Navigating to main page...")
         driver.get(website_main)
         time.sleep(3)
 
-        close_cookie_popup()
-        close_region_popup()
+        close_popups()
         
         print("Opening search box...")
         search_box = wait.until(EC.element_to_be_clickable((By.CLASS_NAME, "search__input")))
@@ -569,6 +588,7 @@ def navigate_to_cart_directly():
         
         driver.get(cart_url)
         time.sleep(3)
+        close_popups()
         
         # Check if we're on a cart page
         current_url = driver.current_url.lower()

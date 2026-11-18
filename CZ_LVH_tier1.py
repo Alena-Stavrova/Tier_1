@@ -176,9 +176,9 @@ class OrderContextCZ(ParentContext):
         
         self.sku_lists = {
             'price_classes': {
-                0: [79086, 74322, 81932, 72097, 83820], # Under 3000 CZK (109 CZK shipping)
-        
-                1: [17803, 79104, 67698, 72106, 83839]  # 3000+ CZK
+                0: [70817, 74322, 79574, 72097, 83820], # Under 3000 CZK (109 CZK shipping)
+                
+                1: [72848, 79104, 81942, 72106, 83839]  # 3000+ CZK
         }
     }
         
