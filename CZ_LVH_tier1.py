@@ -1394,9 +1394,9 @@ def generate_test_plan(order):
     })
     
     print(f'Generated test plan with {len(plan)} combo(s)')
-    print(f'Courier price class: {price_classes[0]} ({"paid" if price_classes[0] == 0 else "free"})')
-    print(f'Pickup points price class: {price_classes[1]} ({"paid" if price_classes[1] == 0 else "free"})')
-    return plan
+    for i, combo in enumerate(plan):
+            print(f"  {i+1}. {combo['delivery']['en_name']} + {combo['payment']['en_name']} + Price class {combo['price_class']}")
+    return plan   
 
 def execute_single_order(order):
     global driver, wait
