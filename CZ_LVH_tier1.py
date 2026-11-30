@@ -594,7 +594,9 @@ def check_cart_contents(sku, expected_quantity=1):
 def get_total_price_basket(order):
     # Extract the total price from the Cart price block
     try:
-        price_text = driver.find_element(By.CLASS_NAME, 'cart-panel__price').text
+        #price_text = driver.find_element(By.CLASS_NAME, 'cart-panel__price').text
+        # Should work both during BF/CM and after
+        price_text = driver.find_element(By.CSS_SELECTOR, 'div[data-entity="basket-total-price"]').text        
         price = extract_price(price_text)
         if price is not None:
             order.summary['basket_price'] = price
