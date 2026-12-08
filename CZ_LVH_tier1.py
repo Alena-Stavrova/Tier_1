@@ -1396,6 +1396,7 @@ def generate_test_plan(order):
     })
     
     print(f'Generated test plan with {len(plan)} combo(s)')
+    print('Tier 1: testing every delivery and payment option at least once')
     for i, combo in enumerate(plan):
             print(f"  {i+1}. {combo['delivery']['en_name']} + {combo['payment']['en_name']} + Price class {combo['price_class']}")
     return plan   

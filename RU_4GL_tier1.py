@@ -1240,6 +1240,7 @@ def generate_test_plan(order):
             used_deliveries.add(delivery['en_name'])
     
     print(f'Generated test plan with {len(plan)} combos')
+    print('Tier 1: testing every delivery and payment option at least once')
     for i, combo in enumerate(plan):
         print(f"  {i+1}. {combo['delivery']['en_name']} + {combo['payment']['en_name']} + {combo['region']}")
     return plan
